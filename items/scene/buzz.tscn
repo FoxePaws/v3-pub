@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bt20djls4hg77"]
+
+[ext_resource type="Script" uid="uid://d0qkn6tyfxl10" path="res://items/core/item_instance.gd" id="1_2nldk"]
+[ext_resource type="Script" uid="uid://dr0ckudxgprd8" path="res://items/scripts/buzz_item.gd" id="1_ml1w5"]
+[ext_resource type="Texture2D" uid="uid://68p63j5hkoc3" path="res://textures/1c1.png" id="3_a5su6"]
+[ext_resource type="Script" uid="uid://b3ov17df7bee4" path="res://items/core/status_effect_data.gd" id="4_l83h4"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2nldk"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.31347656
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ng75h"]
+top_radius = 0.12
+bottom_radius = 0.17
+height = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_a5su6"]
+height = 0.5
+radius = 0.2
+
+[sub_resource type="Resource" id="Resource_vhk7t"]
+script = ExtResource("4_l83h4")
+effect_id = &"buzz"
+display_name = "buzz"
+description = "test"
+icon = ExtResource("3_a5su6")
+duration_world_seconds = 120.01
+modifiers = Dictionary[String, float]({
+"max_willpower_add": -20.0,
+"stamina_recovery_add": 5.0
+})
+
+[node name="buzz" type="RigidBody3D" unique_id=1960892598]
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("1_2nldk")
+item_id = &"buzz"
+display_name = "buzz"
+description = "buzz"
+item_collision_layer = 10
+item_collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=529465246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09326172, 0)
+mesh = SubResource("CylinderMesh_2nldk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1104269149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25109667, 0)
+mesh = SubResource("CylinderMesh_ng75h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1116049985]
+shape = SubResource("CylinderShape3D_a5su6")
+
+[node name="PrimaryGripPoint" type="Marker3D" parent="." unique_id=2071500203]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.20920736, 0, 0)
+
+[node name="SecondaryGripPoint" type="Marker3D" parent="." unique_id=2120325954]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.20451002, 0, 0)
+
+[node name="ItemEfect" type="Node3D" parent="." unique_id=1552764745]
+script = ExtResource("1_ml1w5")
+buzz_effect = SubResource("Resource_vhk7t")

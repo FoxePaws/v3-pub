@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DoorSoundProfile" format=3 uid="uid://bh1gpai8wbvac"]
+
+[ext_resource type="AudioStream" uid="uid://dpfpikdr877gw" path="res://Audio/Doors/wooddoor/clock_tick.ogg" id="1_koc1v"]
+[ext_resource type="Script" uid="uid://pa5h4u4b6rgb" path="res://Audio/Doors/door_sound_profile.gd" id="1_o1mo3"]
+[ext_resource type="AudioStream" uid="uid://cuno25jviko3j" path="res://Audio/Doors/wooddoor/anima_fragment_attack.ogg" id="3_lovti"]
+
+[resource]
+script = ExtResource("1_o1mo3")
+latch_sound = ExtResource("1_koc1v")
+unlatch_sound = ExtResource("1_koc1v")
+slam_sound = ExtResource("3_lovti")
+volume_db = -4.0
+metadata/_custom_type_script = "uid://pa5h4u4b6rgb"

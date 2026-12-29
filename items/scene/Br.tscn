@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://d0qjli0sj4rpe"]
+
+[ext_resource type="Script" uid="uid://d0qkn6tyfxl10" path="res://items/core/item_instance.gd" id="1_plumn"]
+[ext_resource type="Texture2D" uid="uid://cquvfj8620xma" path="res://textures/ui ic/ui_Bust.png" id="2_k585u"]
+[ext_resource type="Script" uid="uid://clo28ghxwleoa" path="res://items/core/item_equip.gd" id="3_bag3e"]
+[ext_resource type="Script" uid="uid://bqvfbbv2ky2ya" path="res://items/core/BlendShapeSetting.gd" id="4_m4bmp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u684e"]
+albedo_texture = ExtResource("2_k585u")
+uv1_scale = Vector3(5, 5, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_onkwe"]
+material = SubResource("StandardMaterial3D_u684e")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nb5cy"]
+
+[sub_resource type="Resource" id="Resource_n358b"]
+script = ExtResource("4_m4bmp")
+shape_name = &"Breast Bra Squish"
+value = 1.0
+metadata/_custom_type_script = "uid://bqvfbbv2ky2ya"
+
+[node name="Br" type="RigidBody3D" unique_id=715328478 node_paths=PackedStringArray("primary_grip_point", "secondary_grip_point")]
+script = ExtResource("1_plumn")
+item_id = &"Bra"
+display_name = "Bra"
+description = "Bra"
+item_collision_layer = 10
+item_collision_mask = 3
+primary_grip_point = NodePath("PrimaryGripPoint")
+secondary_grip_point = NodePath("SecondaryGripPoint")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2063148838]
+mesh = SubResource("BoxMesh_onkwe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=836389503]
+shape = SubResource("BoxShape3D_nb5cy")
+
+[node name="PrimaryGripPoint" type="Marker3D" parent="." unique_id=277796513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51937973, 0)
+
+[node name="SecondaryGripPoint" type="Marker3D" parent="." unique_id=1341223856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51937973, 0)
+
+[node name="AttachPoint" type="Marker3D" parent="." unique_id=1451120272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51937973, 0)
+
+[node name="Equipment" type="Node3D" parent="." unique_id=457076033]
+script = ExtResource("3_bag3e")
+equipment_slot = &"Bra"
+clothing_visual_id = &"Bra"
+body_shape_keys = Array[ExtResource("4_m4bmp")]([SubResource("Resource_n358b")])

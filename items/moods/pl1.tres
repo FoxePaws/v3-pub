@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatusEffectData" format=3 uid="uid://bxv58usog777y"]
+
+[ext_resource type="Script" uid="uid://b3ov17df7bee4" path="res://items/core/status_effect_data.gd" id="1_2f1so"]
+
+[resource]
+script = ExtResource("1_2f1so")
+effect_id = &"plp1"
+display_name = "plp1"
+description = "plp1"
+duration_world_seconds = 577.1
+modifiers = Dictionary[String, float]({
+"max_willpower_multiplier": 0.9,
+"sprint_speed_multiplier": 0.7,
+"walk_speed_multiplier": 0.8
+})
